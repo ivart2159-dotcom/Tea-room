@@ -7,7 +7,77 @@
   <title>О нас — Чайный дом «Уют»</title>
 </head>
 
-<body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const data = {
+    selection: {
+      title: "🌱 Свежий подбор чая",
+      text: "Обновляем ассортимент небольшими партиями и помогаем выбрать сорт под настроение — от мягкого улуна до плотного шу пуэра.",
+      href: "menu.html#tea",
+      label: "Смотреть чай в меню →"
+    },
+    desserts: {
+      title: "🍰 Домашние десерты",
+      text: "Готовим к подаче чизкейк, моти, макарон и классическую выпечку, которые не перебивают вкус заварки.",
+      href: "menu.html#desserts",
+      label: "Смотреть десерты в меню →"
+    },
+    natural: {
+      title: "🍵 Натуральный чай",
+      text: "Цельнолистовые сорта, травяные сборы и гречишный чай без искусственных ароматизаторов — завариваем с учётом температуры воды.",
+      href: "menu.html#tea",
+      label: "Перейти к разделу чая →"
+    },
+    atmosphere: {
+      title: "🛋 Уютная атмосфера",
+      text: "Тёплый свет, спокойная музыка, книги, настольные игры и столики, где удобно отдохнуть или поработать с ноутбуком.",
+      href: "gallery.html",
+      label: "Посмотреть галерею →"
+    }
+  };
+
+  const pills = document.querySelectorAll(".feature-pill");
+  const box = document.getElementById("featureInfoBox");
+  const titleEl = document.getElementById("featureInfoTitle");
+  const textEl = document.getElementById("featureInfoText");
+  const linkEl = document.getElementById("featureInfoLink");
+  const closeBtn = document.getElementById("featureInfoClose");
+  if (!box || !pills.length) return;
+
+  let activeKey = null;
+
+  function closeBox() {
+    box.hidden = true;
+    activeKey = null;
+    pills.forEach(p => p.classList.remove("is-active"));
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      const key = pill.dataset.feature;
+      const item = data[key];
+      if (!item) return;
+
+      if (activeKey === key) {
+        closeBox();
+        return;
+      }
+
+      activeKey = key;
+      pills.forEach(p => p.classList.toggle("is-active", p === pill));
+      titleEl.textContent = item.title;
+      textEl.textContent = item.text;
+      linkEl.href = item.href;
+      linkEl.textContent = item.label;
+      box.hidden = false;
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeBox);
+});
+</script>
+
+<body class="page-about">
 
 <header>
   <div class="container" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
@@ -44,29 +114,38 @@
     Здесь не просто пьют чай — здесь отдыхают душой, согреваются в непогоду и ведут приятные разговоры.
   </p>
 
-  <section class="container" style="margin: 40px auto; text-align: center;">
+  <section class="container about-stats-section">
     <div class="contact-info">
-      <div class="contact-card">
-        <h2 style="color: #5C4033; font-size: 36px; margin: 0;">30+</h2>
-        <p style="margin: 5px 0 0 0; font-weight: bold;">Сортов чая</p>
-      </div>
-      <div class="contact-card">
-        <h2 style="color: #5C4033; font-size: 36px; margin: 0;">15+</h2>
-        <p style="margin: 5px 0 0 0; font-weight: bold;">Видов десертов</p>
-      </div>
-      <div class="contact-card">
-        <h2 style="color: #5C4033; font-size: 36px; margin: 0;">2025</h2>
-        <p style="margin: 5px 0 0 0; font-weight: bold;">Год основания</p>
-      </div>
-    </div>
+  <a href="menu.html#tea" class="contact-card">
+    <h2>30+</h2>
+    <p>Сортов чая</p>
+  </a>
+  <a href="menu.html#desserts" class="contact-card">
+    <h2>15+</h2>
+    <p>Видов десертов</p>
+  </a>
+  <div class="contact-card">
+    <h2>2025</h2>
+    <p>Год основания</p>
+  </div>
+</div>
   </section>
 
-  <div class="about-features">
-    <div>🌱 Свежий подбор чая</div>
-    <div>🍰 Домашние десерты</div>
-    <div>🍵 Натуральный чай</div>
-    <div>🛋 Уютная атмосфера</div>
+<div class="about-features" role="tablist" aria-label="Особенности чайной">
+  <button type="button" class="feature-pill" data-feature="selection">🌱 Свежий подбор чая</button>
+  <button type="button" class="feature-pill" data-feature="desserts">🍰 Домашние десерты</button>
+  <button type="button" class="feature-pill" data-feature="natural">🍵 Натуральный чай</button>
+  <button type="button" class="feature-pill" data-feature="atmosphere">🛋 Уютная атмосфера</button>
+</div>
+
+<div id="featureInfoBox" class="feature-info-box" hidden>
+  <div class="feature-info-head">
+    <strong id="featureInfoTitle"></strong>
+    <button type="button" id="featureInfoClose" class="feature-info-close" aria-label="Закрыть">×</button>
   </div>
+  <p id="featureInfoText"></p>
+  <a id="featureInfoLink" href="menu.html" class="feature-info-link">Перейти →</a>
+</div>
 
   <p class="about-story">
     Всё началось с маленькой домашней кухни и большой любви к чаю. 
@@ -112,44 +191,76 @@
   </section>
 
 <div id="master-anna" class="crew-popup-overlay">
-    <div class="crew-popup-box">
-      <h2 class="crew-popup-name">Анна</h2>
-      <p class="crew-popup-role"><b>Роль:</b> Главный мастер чая</p>
-      <p class="crew-popup-text">Знает всё о правильном времени и температуре заваривания каждого листа. Считает, что чай — это медитация.</p>
-      <p class="crew-popup-favorite"><i>Любимый сорт: Выдержанный ШУ Пуэр</i></p>
-      <a href="#team" class="crew-popup-close-btn">Закрыть</a>
-    </div>
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/girl.jpg" alt="Анна — Главный мастер чая" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Анна</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Главный мастер чая · Стаж 6 лет</p>
+    <p class="crew-popup-text">
+      Отвечает за чайную карту «Уюта», подбирает партии улунов, красных и выдержанных сортов и проводит дегустации для гостей. Точно выверяет температуру воды и проливы, чтобы раскрыть сладость листа без горечи.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Гунфу Ча, красные и выдержанные чаи</li>
+      <li><b>Совет гостю:</b> Для первого знакомства с пуэром начните с мягкого пролива</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Выдержанный Шу Пуэр</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
   </div>
+</div>
 
-  <div id="master-maksim" class="crew-popup-overlay">
-    <div class="crew-popup-box">
-      <h2 class="crew-popup-name">Максим</h2>
-      <p class="crew-popup-role"><b>Роль:</b> Обжарщик / владелец</p>
-      <p class="crew-popup-text">Основатель «Уюта». Лично контролирует поставки и занимается авторской обжаркой, чтобы добиться неповторимого аромата.</p>
-      <p class="crew-popup-favorite"><i>Любимый сорт: Копченый Сяо Чжун</i></p>
-      <a href="#team" class="crew-popup-close-btn">Закрыть</a>
-    </div>
+<div id="master-maksim" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/maksim.jpg" alt="Максим — Обжарщик и владелец" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Максим</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Обжарщик / владелец · Стаж 8 лет</p>
+    <p class="crew-popup-text">
+      Основатель «Уюта». Лично проверяет поставки из чайных регионов и занимается бережной дообжаркой, чтобы подчеркнуть дымные, карамельные и пряные ноты.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Поставки, обжарка улунов, авторские купажи</li>
+      <li><b>Совет гостю:</b> Попробуйте копчёный чай в прохладный вечер</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Копчёный Сяо Чжун</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
   </div>
+</div>
 
-  <div id="master-katya" class="crew-popup-overlay">
-    <div class="crew-popup-box">
-      <h2 class="crew-popup-name">Катя</h2>
-      <p class="crew-popup-role"><b>Роль:</b> Кондитер</p>
-      <p class="crew-popup-text">Создает магию, которая идеально дополняет наши напитки. Никаких полуфабрикатов — только свежие локальные продукты.</p>
-      <p class="crew-popup-favorite"><i>Любимый десерт: Лавандовый тарт</i></p>
-      <a href="#team" class="crew-popup-close-btn">Закрыть</a>
-    </div>
+<div id="master-katya" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/girl2.jpg" alt="Катя — Кондитер" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Катя</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Кондитер · Стаж 5 лет</p>
+    <p class="crew-popup-text">
+      Создаёт десерты, которые не перебивают аромат листа, а дополняют его: нежные тарты, моти, чизкейки и макарон с умеренной сладостью.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Чайные тарты, моти, макарон</li>
+      <li><b>Пара к чаю:</b> Лавандовый тарт + светлый улун</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый десерт: Лавандовый тарт</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
   </div>
+</div>
 
-  <div id="master-ivan" class="crew-popup-overlay">
-    <div class="crew-popup-box">
-      <h2 class="crew-popup-name">Иван</h2>
-      <p class="crew-popup-role"><b>Роль:</b> Бариста</p>
-      <p class="crew-popup-text">Встретит вас улыбкой, поможет определиться с выбором и заварит идеальный травяной сбор для вашего настроения.</p>
-      <p class="crew-popup-favorite"><i>Любимый сорт: Саган-Дайля с облепихой</i></p>
-      <a href="#team" class="crew-popup-close-btn">Закрыть</a>
-    </div>
+<div id="master-ivan" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/ivan2.jpg" alt="Иван — Чайный сомелье" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Иван</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Чайный сомелье · Стаж 3 года</p>
+    <p class="crew-popup-text">
+      Помогает подобрать травяные сборы, гречишный чай и тёплые сезонные напитки под настроение, а также собирает заказы с собой.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Травяные сборы, Ку Цяо, чай to-go</li>
+      <li><b>Совет гостю:</b> Вечером берите сборы без кофеина</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Саган-Дайля с облепихой</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
   </div>
+</div>
 
   <section class="team container">
     <h2 class="title-section" style="display: block; text-align: center; width: 95%; margin-top: 40px;">Атмосфера нашей чайной</h2>
@@ -209,7 +320,7 @@
   </div>
 </footer>
 
-<a href="#" class="to-top" style="position: fixed; bottom: 20px; right: 20px; background: #5C4033; color: #fff; padding: 10px 15px; border-radius: 50%; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 999;">↑</a>
+<a href="#" class="to-top">↑</a> 
 
 <div id="side-navigation-panel" class="side-nav-sidebar">
     <div class="side-nav-header">
@@ -225,6 +336,21 @@
       <a href="contacts.html">📞 Контакты и Бронь</a>
     </div>
   </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const toTopBtn = document.querySelector(".to-top");
+  if (!toTopBtn) return;
+
+  toTopBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+</script>
 
 </body>
 </html>
