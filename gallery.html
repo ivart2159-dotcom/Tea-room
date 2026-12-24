@@ -84,6 +84,7 @@
       </p>
     </div>
 
+    <!-- НАВИГАЦИЯ -->
     <div class="footer-box">
       <h4>Навигация</h4>
       <a href="index.html">Главная</a>
@@ -93,6 +94,7 @@
       <a href="contacts.html">Контакты</a>
     </div>
 
+    <!-- КОНТАКТЫ -->
     <div class="footer-box">
       <h4>Контакты</h4>
       <p>📍 Майкоп, ст. Ханская, ул. Ленина 54</p>
@@ -101,6 +103,7 @@
       <p>✉ tea-uyut@mail.ru</p>
     </div>
 
+    <!-- СОЦСЕТИ -->
     <div class="footer-box">
       <h4>Мы онлайн</h4>
       <a href="https://ok.ru/profile/910107574847">Одноклассники</a>
@@ -111,6 +114,7 @@
 
   </div>
 
+  <!-- НИЖНЯЯ ПОЛОСА -->
   <div class="footer-bottom">
     <span>© 2026 Чайный дом «Уют»</span>
     <span>Сделано с теплом ☕</span>
@@ -133,6 +137,136 @@
       <a href="contacts.html">📞 Контакты и Бронь</a>
     </div>
   </div>
+
+<div id="galleryLightbox" class="gallery-lightbox">
+  <div class="gallery-lightbox-box">
+    <button type="button" id="lightboxClose" class="gallery-lightbox-close" title="Закрыть">×</button>
+    <div class="gallery-zoom-controls">
+      <button type="button" id="zoomOutBtn" class="gallery-zoom-btn" title="Уменьшить">−</button>
+      <button type="button" id="zoomInBtn" class="gallery-zoom-btn" title="Приблизить">+</button>
+    </div>
+    <div class="gallery-lightbox-viewport" id="lightboxViewport">
+      <img id="lightboxImg" src="" alt="Просмотр фото">
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const viewport = document.getElementById("lightboxViewport");
+  const closeBtn = document.getElementById("lightboxClose");
+  const zoomInBtn = document.getElementById("zoomInBtn");
+  const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+  let scale = 1;
+  let posX = 0;
+  let posY = 0;
+  let isDragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  function updateTransform() {
+    lightboxImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+    lightboxImg.classList.toggle("zoomed", scale > 1);
+  }
+
+  function resetZoom() {
+    scale = 1;
+    posX = 0;
+    posY = 0;
+    updateTransform();
+  }
+
+  function setZoom(newScale) {
+    scale = Math.min(Math.max(newScale, 1), 4);
+    if (scale === 1) {
+      posX = 0;
+      posY = 0;
+    }
+    updateTransform();
+  }
+
+  document.querySelectorAll(".gallery-grid a").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const img = link.querySelector("img");
+      lightboxImg.src = link.getAttribute("href");
+      lightboxImg.alt = img ? img.alt : "Фото";
+      resetZoom();
+      lightbox.classList.add("open");
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    resetZoom();
+  }
+
+  closeBtn.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  zoomInBtn.addEventListener("click", () => setZoom(scale + 0.5));
+  zoomOutBtn.addEventListener("click", () => setZoom(scale - 0.5));
+
+  // Приближение/сброс двойным кликом по картинке
+  lightboxImg.addEventListener("dblclick", () => {
+    setZoom(scale === 1 ? 2 : 1);
+  });
+
+  // Приближение колёсиком мыши
+  viewport.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.3 : -0.3));
+  }, { passive: false });
+
+  // Перетаскивание увеличенной картинки
+  lightboxImg.addEventListener("mousedown", (e) => {
+    if (scale <= 1) return;
+    e.preventDefault();
+    isDragging = true;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+    lightboxImg.classList.add("dragging");
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+  });
+
+  window.addEventListener("mouseup", () => {
+    isDragging = false;
+    lightboxImg.classList.remove("dragging");
+  });
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toTopBtn = document.querySelector(".to-top");
+  if (!toTopBtn) return;
+
+  toTopBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+</script>
 
 </body>
 </html>
