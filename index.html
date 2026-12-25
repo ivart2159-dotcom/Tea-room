@@ -461,6 +461,7 @@ async function sendReview() {
     const nameEl = document.getElementById('reviewerName');
     const starsEl = document.getElementById('reviewStars');
     const textEl = document.getElementById('reviewText');
+    const submitBtn = document.querySelector('#reviewForm button[type="button"]');
 
     const name = nameEl.value.trim();
     const stars = starsEl.value;
@@ -478,6 +479,8 @@ async function sendReview() {
         review: text,
         _subject: `Новый отзыв от ${name} (${stars} звёзд)`
     });
+
+    if (submitBtn) submitBtn.disabled = true;
 
     try {
         const response = await fetch(endpoint, {
@@ -498,6 +501,8 @@ async function sendReview() {
         setTimeout(closeReviewModal, 500);
     } catch (err) {
         alert("Не удалось отправить отзыв. Попробуйте ещё раз позже.");
+    } finally {
+        if (submitBtn) submitBtn.disabled = false;
     }
 }
 
