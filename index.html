@@ -457,27 +457,47 @@ function closeSuccessModal() {
     document.getElementById('successModal').classList.remove('active');
 }
 
-function sendReview() {
-    const name = document.getElementById('reviewerName').value;
-    const stars = document.getElementById('reviewStars').value;
-    const text = document.getElementById('reviewText').value;
+async function sendReview() {
+    const nameEl = document.getElementById('reviewerName');
+    const starsEl = document.getElementById('reviewStars');
+    const textEl = document.getElementById('reviewText');
 
-    if (name && text) {
-        // Имитация отправки на почту tea-uyut@mail.ru
-        const subject = `Новый отзыв от ${name} (${stars} звезд)`;
-        const body = `Имя: ${name}\nОценка: ${stars}\nТекст: ${text}`;
-        
-        // Открывает почтовый клиент пользователя
-        window.location.href = `mailto:ivart2159@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const name = nameEl.value.trim();
+    const stars = starsEl.value;
+    const text = textEl.value.trim();
 
-        // Показываем окно успеха
+    if (!name || !text) {
+        alert("Пожалуйста, заполните все поля");
+        return;
+    }
+
+    const endpoint = "https://formspree.io/f/mljnadzy";
+    const payload = new URLSearchParams({
+        name,
+        rating: `${stars} из 5`,
+        review: text,
+        _subject: `Новый отзыв от ${name} (${stars} звёзд)`
+    });
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: payload.toString()
+        });
+
+        if (!response.ok) {
+            throw new Error("Formspree error");
+        }
+
         document.getElementById('successModal').classList.add('active');
-        
-        // Сбрасываем форму и закрываем основное окно через секунду
         document.getElementById('reviewForm').reset();
         setTimeout(closeReviewModal, 500);
-    } else {
-        alert("Пожалуйста, заполните все поля");
+    } catch (err) {
+        alert("Не удалось отправить отзыв. Попробуйте ещё раз позже.");
     }
 }
 
